@@ -106,9 +106,11 @@ def _fourier_forecast(
     if seasonal_bins.size == 0:
         raise ValueError("Not enough daily values to resolve a seasonal frequency.")
 
-    fundamental_frequency = frequencies[
+    fundamental_frequency = float(
+        frequencies[
             seasonal_bins[np.argmax(np.abs(coefficients[seasonal_bins]))]
-    ]
+        ]
+    )
     period_days = 1 / fundamental_frequency
     future_indices = np.arange(sample_count, sample_count + horizon_days)
     training_design = _fourier_design(
