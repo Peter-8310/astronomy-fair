@@ -1,3 +1,5 @@
+# all values are in SI units
+
 from packs.astro import AU, Body, compute_gravity
 from math import hypot
 from pathlib import Path
@@ -21,7 +23,7 @@ bodies:list[Body] = [
 ]
 
 
-dt_base = 1800 
+dt_base = 60*60*12
 TIME_SCALE = 1.0
 TIME_ELAPSED = 0.0  
 
@@ -70,7 +72,8 @@ def state():
     ]
 
 records = []
-for _ in range(2 * 24 * 365):
+for _ in range(365*20*2):
+    print(f"t: {TIME_ELAPSED}")
     earth, mars = state()
     record = {"time_s": earth["t"]}
     for name, body in (("earth", earth), ("mars", mars)):
