@@ -17,26 +17,25 @@ print(f"Min Earth-Mars distance: {min_distance} million km")
 print(f"Max Earth-Mars distance: {max_distance} million km")
 
 fig, ax = plt.subplots(figsize=(10, 6))
-ax.plot(time_days, distance_million_km, label="Earth-Mars")
+ax.plot(time_days, distance_million_km, label="Earth-Mars distance")
 ax.plot(
     time_days,
     np.full(time_days.shape, min_distance),
     linestyle="--",
+    label=f"Minimum: {min_distance:.2f} million km",
 )
 ax.plot(
     time_days,
     np.full(time_days.shape, max_distance),
     linestyle="--",
+    label=f"Maximum: {max_distance:.2f} million km",
 )
 ax.set(
-    title="Earth-Sun and Earth-Mars Distances Over Time",
-    xlabel="Time (days)",
+    title="Earth-Mars Distances Over Time",
+    xlabel="Time since year 2000 (days)",
     ylabel="Distance (million km)",
 )
-distance_ticks = np.unique(np.append(ax.get_yticks(), [min_distance, max_distance]))
-ax.set_yticks(distance_ticks)
-ax.set_yticklabels([f"{tick:g}" for tick in distance_ticks])
-ax.legend()
+fig.legend(loc="outside right upper")
 ax.grid(True, alpha=0.3)
 fig.tight_layout()
 plt.show()
