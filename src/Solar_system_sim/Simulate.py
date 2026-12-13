@@ -64,7 +64,7 @@ compute_gravity(bodies, use_1pn=True)
 
 dt = 3600.0  # 1-hour physics time-step (in seconds)
 STEPS_PER_RECORD = 12  # Record data every 12 hours (matches your original CSV cadence)
-TOTAL_RECORDS = 365 * 20 * 2  # 20 years (Jan 1, 2000 -> Jan 1, 2020)
+TOTAL_RECORDS = 365 * 40 * 2  # 40 years (Jan 1, 2000 -> Jan 1, 2040)
 
 TIME_ELAPSED = 0.0
 records = []
