@@ -8,7 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Rust generated files
+target
+
 # Temperature data (Too much storage usage)
 /src/Temperature/Mars_surface_dataset
-
-/src/temp_reg
