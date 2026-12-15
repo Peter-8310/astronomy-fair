@@ -1,0 +1,5 @@
+{
+  "rust-analyzer.linkedProjects": [
+    "src/temp_reg/Cargo.toml"
+  ]
+}

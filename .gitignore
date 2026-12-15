@@ -10,3 +10,5 @@ wheels/
 .venv
 # Temperature data (Too much storage usage)
 /src/Temperature/Mars_surface_dataset
+
+/src/temp_reg
