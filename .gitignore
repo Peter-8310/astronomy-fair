@@ -12,5 +12,8 @@ wheels/
 # Rust generated files
 target
 
+# Config files
+.vscode
+
 # Temperature data (Too much storage usage)
 /src/Temperature/Mars_surface_dataset

@@ -36,6 +36,10 @@ impl PID{
         }
     }
 
+    pub fn set_target(&mut self, target:f64){
+        self.target = target;        
+    }
+
     pub fn get_error(&mut self, current:f64) -> f64 {
         self.target - current
     }
