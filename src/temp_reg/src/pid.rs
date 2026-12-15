@@ -4,6 +4,7 @@ pub struct PID {
     ki:f64,
     kd:f64,
     integral:f64,
+    derivative:Option<f64>,
     target:f64,
     prev_error:f64,
     max_out: Option<f64>,
@@ -27,11 +28,24 @@ impl PID{
             ki,
             kd,
             integral: 0.0,
+            derivative: None,
             target,
             prev_error: 0.0,
             max_out,
             min_out,
         }
+    }
+
+    pub fn get_error(&mut self, current:f64) -> f64 {
+        self.target - current
+    }
+
+    pub fn get_integral_error(&mut self) -> f64 {
+        self.integral
+    }
+
+    pub fn get_derivative_error(&mut self) -> f64{
+        self.derivative.unwrap_or(0.0)
     }
     
     pub fn get_pid_error(&mut self, current:f64, dt:f64) -> f64 {
@@ -46,6 +60,7 @@ impl PID{
 
         let derivative = if dt > 0.0 { de / dt } else { 0.0 };
         let d = self.kd*derivative;
+        self.derivative = Some(derivative);
 
         let mut out = p + i + d;
 

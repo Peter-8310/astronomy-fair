@@ -1,4 +1,5 @@
 {
+  "python.analysis.stubPath": "typings",
   "rust-analyzer.linkedProjects": [
     "src/temp_reg/Cargo.toml"
   ]
